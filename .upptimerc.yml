@@ -6,29 +6,39 @@ repo: status
 user-agent: 6g-dali-status
 
 sites:
-  - name: 6G-DALI website
+  - name: Website
+    slug: website
     url: http://6gdali.eu/
-  - name: DALI Portal
+  - name: Portal
+    slug: portal
     url: https://portal.6gdali.eu/
-  - name: DataOps UI
-    url: https://dataops.6gdali.eu/
-  - name: DataOps orchestrator API
-    url: https://dataops.6gdali.eu/api/health
-  - name: Dataspace UI
-    url: https://dataspace.6gdali.eu/
-  - name: Dataspace catalogue
+  - name: Data Space Catalogue
+    slug: data-space-catalogue
     url: https://catalogue.dataspace.6gdali.eu/
-  - name: Dataspace search
-    url: https://search.dataspace.6gdali.eu/
-  - name: Dataset MCP server
-    url: https://mcp.dataspace.6gdali.eu/health
+  - name: DataOps
+    slug: dataops
+    url: https://dataops.6gdali.eu/
   - name: MLOps
+    slug: mlops
     url: https://mlops.6gdali.eu/
-
-  - name: EDC connector
-    url: https://edc.dataspace.6gdali.eu/api/health
-  - name: Keycloak (sign-in)
+  - name: Auth
+    slug: auth
     url: https://auth.6gdali.eu/auth/realms/6gdali
+  - name: Data Space Connector
+    slug: data-space-connector
+    url: https://edc.dataspace.6gdali.eu/api/health
+  - name: DataOps API
+    slug: dataops-api
+    url: https://dataops.6gdali.eu/api/health
+  - name: Data Space Repo
+    slug: data-space-repo
+    url: https://dataspace.6gdali.eu/
+  - name: Data Space Search
+    slug: data-space-search
+    url: https://search.dataspace.6gdali.eu/
+  - name: Data Space MCP
+    slug: data-space-mcp
+    url: https://mcp.dataspace.6gdali.eu/health
 
   # The SPARQL endpoint is not monitored: sparql.dataspace.6gdali.eu has no backend on purpose. Virtuoso is not
   # published, because with access control v2 an open endpoint would expose private records.
