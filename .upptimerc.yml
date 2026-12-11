@@ -21,15 +21,13 @@ sites:
   - name: Dataset MCP server
     url: https://mcp.dataspace.6gdali.eu/health
 
-  # Not enabled yet. Each needs a path that answers 200 (or a status in expectedStatusCodes) when healthy.
-  # Checked on 2026-12-11: sparql.dataspace.6gdali.eu answered 503 on / , /sparql and /health; the EDC host and
-  # auth.6gdali.eu answered 404 on the paths tried (/api/check/health, /realms/master, /realms/dspace).
-  # - name: SPARQL endpoint
-  #   url: https://sparql.dataspace.6gdali.eu/<path>
-  # - name: EDC connector
-  #   url: https://edc.dataspace.6gdali.eu/<path>
-  # - name: Keycloak
-  #   url: https://auth.6gdali.eu/<path>
+  - name: EDC connector
+    url: https://edc.dataspace.6gdali.eu/api/health
+  - name: Keycloak (sign-in)
+    url: https://auth.6gdali.eu/auth/realms/6gdali
+
+  # The SPARQL endpoint is not monitored: sparql.dataspace.6gdali.eu has no backend on purpose. Virtuoso is not
+  # published, because with access control v2 an open endpoint would expose private records.
 
 status-website:
   cname: status.6gdali.eu
