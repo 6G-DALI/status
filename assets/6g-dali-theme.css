@@ -1,0 +1,103 @@
+/* 6G-DALI theme for the status page. Colours and type follow @6g-dali/ui-theme ("Mission Control"): dark by
+   default, the light variant for browsers that ask for it. Upptime reads the variables below; the rest of this file
+   sets the fonts. Tokens come from code/common-ui/packages/ui-theme/tokens.css; keep the two in step. */
+
+@font-face { font-family: 'DM Sans'; font-weight: 400; font-style: normal; font-display: swap; src: url('fonts/dm-sans-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-weight: 500; font-style: normal; font-display: swap; src: url('fonts/dm-sans-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-weight: 700; font-style: normal; font-display: swap; src: url('fonts/dm-sans-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Space Mono'; font-weight: 700; font-style: normal; font-display: swap; src: url('fonts/space-mono-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400; font-style: normal; font-display: swap; src: url('fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+
+:root {
+  color-scheme: dark;
+
+  --body-background-color: #0a0d12;
+  --body-text-color: #e8edf5;
+  --card-background-color: #111620;
+  --card-border-color: #1f2d45;
+  --nav-background-color: #111620;
+  --nav-border-bottom-color: #1f2d45;
+  --nav-current-border-bottom-color: #00d4ff;
+
+  --up-border-left-color: #00e5a0;
+  --up-color-color: #00e5a0;
+  --down-border-left-color: #ff4d6a;
+  --down-color-color: #ff4d6a;
+  --down-background-color: #2a1220;
+  --degraded-border-left-color: #ffb340;
+  --degraded-color-color: #ffb340;
+
+  --tag-color: #071014;
+  --tag-up-background-color: #00e5a0;
+  --tag-down-background-color: #ff4d6a;
+  --tag-degraded-background-color: #ffb340;
+  --change-background-color: #ffb340;
+
+  --error-button-border-color: #00d4ff;
+  --error-button-background-color: #00d4ff;
+  --error-button-color: #071014;
+  --submit-button-border-color: #00d4ff;
+  --submit-button-background-color: #00d4ff;
+  --submit-button-color: #071014;
+
+  --code-color: #a78bfa;
+  --code-background-color: rgba(167, 139, 250, 0.08);
+
+  --graph-opacity: 1;
+  --graph-filter: none;
+
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+
+    --body-background-color: #f4f6f9;
+    --body-text-color: #10151f;
+    --card-background-color: #ffffff;
+    --card-border-color: #dde3ec;
+    --nav-background-color: #ffffff;
+    --nav-border-bottom-color: #dde3ec;
+    --nav-current-border-bottom-color: #0089ab;
+
+    --up-border-left-color: #0a8f5c;
+    --up-color-color: #0a8f5c;
+    --down-border-left-color: #d1293f;
+    --down-color-color: #d1293f;
+    --down-background-color: #fbe9ec;
+    --degraded-border-left-color: #a35d00;
+    --degraded-color-color: #a35d00;
+
+    --tag-color: #ffffff;
+    --tag-up-background-color: #0a8f5c;
+    --tag-down-background-color: #d1293f;
+    --tag-degraded-background-color: #a35d00;
+    --change-background-color: #a35d00;
+
+    --error-button-border-color: #0089ab;
+    --error-button-background-color: #0089ab;
+    --error-button-color: #ffffff;
+    --submit-button-border-color: #0089ab;
+    --submit-button-background-color: #0089ab;
+    --submit-button-color: #ffffff;
+
+    --code-color: #6d4fd1;
+    --code-background-color: rgba(109, 79, 209, 0.08);
+  }
+}
+
+html, body, button, input, select, textarea {
+  font-family: var(--font-body) !important;
+}
+
+h1, h2, h3, nav a, nav strong {
+  font-family: var(--font-display) !important;
+  letter-spacing: -0.01em;
+}
+
+code, pre, kbd, samp {
+  font-family: var(--font-mono) !important;
+}
