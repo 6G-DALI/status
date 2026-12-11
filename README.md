@@ -1,8 +1,9 @@
 # 6G-DALI status
 
 Availability of the 6G-DALI portal, DataOps and dataspace services, checked every 5 minutes. The page is at
-https://status.6gdali.eu. It is built with [Upptime](https://upptime.js.org): GitHub Actions run the checks, GitHub
-Issues record the incidents and GitHub Pages serves the page.
+https://6g-dali.github.io/status/. The checks come from [Upptime](https://upptime.js.org): GitHub Actions run them and
+GitHub Issues record the incidents. The page itself is `index.html`, drawn in the 6G-DALI shell, and GitHub Pages
+serves this repository from the `master` branch.
 
 [![Uptime CI](https://github.com/6G-DALI/status/workflows/Uptime%20CI/badge.svg)](https://github.com/6G-DALI/status/actions/workflows/uptime.yml)
 [![Response Time CI](https://github.com/6G-DALI/status/workflows/Response%20Time%20CI/badge.svg)](https://github.com/6G-DALI/status/actions/workflows/response-time.yml)
@@ -35,6 +36,12 @@ Issues record the incidents and GitHub Pages serves the page.
 ## How it works
 
 - The monitors are listed in `.upptimerc.yml`. Add or remove a service there; the workflows pick it up.
+- `index.html`, `status.js` and `status.css` draw the page from `history/summary.json`, which Upptime commits after each
+  check. The layout, colours and fonts are those of portal-ui and dataops-ui: `ui-theme/` is
+  `@6g-dali/ui-theme` and `vendor/` holds the Bootstrap and AdminLTE builds those apps load. Do not edit those two
+  folders. After the theme or the framework versions change, run `python scripts/sync-ui-theme.py --theme
+  <common-ui>/packages/ui-theme --modules <portal-ui>/node_modules` and commit the result.
+- Upptime's own page (the `gh-pages` branch) is still built but is not served.
 - Every 5 minutes a workflow requests each URL and records whether it answered. The runner is a GitHub-hosted machine,
   so response times are as seen from there, not from the users' networks.
 - When a service stops answering, an issue is opened as the incident, and closed when it recovers.

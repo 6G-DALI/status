@@ -1,0 +1,210 @@
+/* DALI brand accents on top of the AdminLTE shell */
+.sidebar-brand .brand-text {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.dali-accent {
+  color: #f2712c;
+}
+
+.app-sidebar .nav-icon {
+  font-size: 1.05rem;
+  margin-right: 0.55rem;
+  vertical-align: -2px;
+}
+
+.app-header .nav-link {
+  font-size: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Text links out to the sibling 6G-DALI tools. Sized down from the navbar's
+   icon-button default, which is set for 1.2rem glyphs and would make these
+   dominate the bar. Color here duplicates theme.css's `.app-header
+   .external-tool-link` on purpose: shell.css and theme.css load in an order
+   the app's bundler decides, so both copies stay in sync with the tokens
+   rather than one silently winning with stale hardcoded colors. */
+.app-header .external-tool-link {
+  font-size: 0.85rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.app-header .external-tool-link:hover,
+.app-header .external-tool-link:focus-visible {
+  color: var(--accent-cyan);
+  background: var(--bg-elevated);
+}
+
+/* Separates the tool links from the user/logout controls beside them. */
+.app-header .external-tool-divider {
+  align-self: stretch;
+  width: 1px;
+  margin: 0.4rem 0.6rem;
+  background: var(--dali-gray, #dfe3ea);
+}
+
+/* The username links to the portal's account page. Deliberately NOT
+   `.nav-link`: that selector is sized 1.2rem for the navbar's icon buttons and
+   outranks Bootstrap's `.small`, which would enlarge the label. */
+.app-header .account-link {
+  text-decoration: none;
+}
+
+/* Bootstrap's .text-muted sets colour with !important, so the hover state has
+   to match that weight to win. */
+.app-header .account-link:hover,
+.app-header .account-link:focus-visible {
+  color: var(--accent-cyan) !important;
+  text-decoration: none;
+}
+
+/* ── Sidebar groups ──────────────────────────────────────────── */
+/* Rendered only by apps whose sidebar carries headings or outbound links;
+   harmless when unused. */
+
+/* Sidebar group heading above the outbound service links. */
+.app-sidebar .nav-header {
+  padding: var(--space-4) 1rem var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--size-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Marks a sidebar entry that leaves the portal. */
+.app-sidebar .nav-external {
+  margin-left: 0.4rem;
+  font-size: 0.7rem;
+  vertical-align: 1px;
+  color: var(--text-muted);
+}
+
+.app-sidebar .nav-link:hover .nav-external {
+  color: var(--accent-cyan);
+}
+
+/* Build marker in the footer: which commit this bundle came from. Deliberately
+   quiet — it exists to answer "which version am I looking at" when a deployment
+   misbehaves, not to be read. */
+.app-footer .app-footer-build {
+  margin-left: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--size-caption);
+  color: var(--text-muted);
+  user-select: all; /* one click selects the whole SHA for pasting into an issue */
+}
+
+/* ── Theme toggle ─────────────────────────────────────────────
+   The dark/light switch, shared by every front end (icon + track/thumb —
+   originally vanilla's DarkModeToggle.vue, moved here so React's and Vue's
+   versions render identically instead of drifting). Pure CSS classes, no
+   framework dependency — pair with @6g-dali/ui-theme/theme.js for the
+   toggle logic. Markup:
+
+   <label class="dali-theme-toggle">
+     <svg class="dali-theme-toggle-icon"> ... sun or moon path ... </svg>
+     <span class="dali-theme-toggle-track">
+       <input type="checkbox" class="dali-theme-toggle-input" ...>
+       <span class="dali-theme-toggle-thumb"></span>
+     </span>
+   </label>
+   ------------------------------------------------------------- */
+
+.dali-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.dali-theme-toggle-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex-shrink: 0;
+}
+
+.dali-theme-toggle-track {
+  position: relative;
+  display: inline-block;
+  width: 1.75rem;
+  height: 1rem;
+  border-radius: 999px;
+  background: var(--border-bright);
+  transition: background var(--duration-normal) var(--ease-standard);
+}
+
+.dali-theme-toggle-track:has(.dali-theme-toggle-input:checked) {
+  background: var(--accent-cyan);
+}
+
+.dali-theme-toggle-input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.dali-theme-toggle-thumb {
+  position: absolute;
+  top: 0.125rem;
+  left: 0.125rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  transition: transform var(--duration-normal) var(--ease-standard);
+  pointer-events: none;
+}
+
+.dali-theme-toggle-input:checked ~ .dali-theme-toggle-thumb {
+  transform: translateX(0.75rem);
+}
+
+.dali-theme-toggle-input:focus-visible ~ .dali-theme-toggle-thumb {
+  box-shadow: var(--shadow-focus);
+}
+
+/* The 6G-DALI logo in the sidebar brand slot, rendered by <BrandLogo /> from @6g-dali/ui-shell. Dark is the suite's
+   default theme, so the logo with white letters is the default and the one with black letters is for the light theme
+   (the attribute @6g-dali/ui-theme/theme.js writes). The wordmark is an image, so the element carries role="img" and
+   an aria-label. */
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+/* The size is under :where() so it has no specificity: an app that shows the logo larger (a landing page) sets its own
+   width and height with one class and wins whatever order the bundler puts the stylesheets in. */
+:where(.brand-logo) {
+  display: inline-block;
+  flex: none;
+  height: 2rem;
+  aspect-ratio: 596 / 216;
+}
+
+.brand-logo {
+  background: url('./assets/logo-dark.svg') center / contain no-repeat;
+}
+
+[data-theme="light"] .brand-logo {
+  background-image: url('./assets/logo.svg');
+}
+
+/* The product the app is ("DataOps", "Portal"), set apart from the logo by a rule. */
+.brand-product {
+  padding-left: 0.65rem;
+  border-left: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}

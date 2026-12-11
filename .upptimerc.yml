@@ -47,11 +47,6 @@ status-website:
   # No custom domain yet. To use status.6gdali.eu: add `cname: status.6gdali.eu`, remove `baseUrl`, and point a
   # CNAME record at 6g-dali.github.io.
   baseUrl: /status
-  # The 6G-DALI look: assets/6g-dali-theme.css (colours and fonts of @6g-dali/ui-theme), logo and favicon from the
-  # same package. Files in assets/ are served at the site root, below baseUrl.
-  themeUrl: https://6g-dali.github.io/status/6g-dali-theme.css
-  logoUrl: https://6g-dali.github.io/status/logo-dark.svg
-  favicon: https://6g-dali.github.io/status/favicon-32x32.png
   name: 6G-DALI status
   introTitle: "**6G-DALI** service status"
   introMessage: Availability of the 6G-DALI portal, DataOps and dataspace services. Checks run every 5 minutes.

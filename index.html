@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/png" sizes="32x32" href="ui-theme/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="ui-theme/assets/favicon-192x192.png" />
+    <link rel="apple-touch-icon" href="ui-theme/assets/apple-touch-icon.png" />
+    <meta name="description" content="6G-DALI Status: availability of the 6G-DALI portal, DataOps, MLOps and Data Space services" />
+    <!-- Painted before the stylesheets load, as in the other 6G-DALI front ends, so there is no light flash. -->
+    <style>
+      html, body { background: #0a0d12; }
+    </style>
+    <!-- The same stack as portal-ui and dataops-ui, in the same order: Bootstrap, AdminLTE, the shared theme, then
+         this page's own styles. See shell/README.md. -->
+    <link rel="stylesheet" href="vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="vendor/adminlte.min.css" />
+    <link rel="stylesheet" href="ui-theme/fonts.css" />
+    <link rel="stylesheet" href="ui-theme/tokens.css" />
+    <link rel="stylesheet" href="ui-theme/animations.css" />
+    <link rel="stylesheet" href="ui-theme/theme.css" />
+    <link rel="stylesheet" href="ui-theme/ui.css" />
+    <link rel="stylesheet" href="ui-theme/base.css" />
+    <link rel="stylesheet" href="ui-theme/shell.css" />
+    <link rel="stylesheet" href="status.css" />
+    <title>6G-DALI Status</title>
+    <!-- Applies the stored or OS-preferred theme before first paint (initTheme in main.tsx of the apps). -->
+    <script type="module" src="status.js"></script>
+  </head>
+  <!-- Same AdminLTE body classes as dataops-ui and portal-ui, so the shells behave identically. -->
+  <body class="layout-fixed sidebar-expand-lg">
+    <div id="root">
+      <div class="app-wrapper">
+        <!-- Header / navbar -->
+        <nav class="app-header navbar navbar-expand bg-body">
+          <div class="container-fluid">
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <button type="button" class="nav-link border-0 bg-transparent" id="sidebar-toggle" aria-label="Toggle sidebar">
+                  <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+              </li>
+            </ul>
+            <ul class="navbar-nav ms-auto align-items-center">
+              <li class="nav-item"><a class="nav-link external-tool-link" href="https://6gdali.eu/" title="The 6G-DALI project site">6G-DALI</a></li>
+              <li class="nav-item"><a class="nav-link external-tool-link" href="https://portal.6gdali.eu/" title="The 6G-DALI Portal — all services and documentation">Portal</a></li>
+              <li class="nav-item"><a class="nav-link external-tool-link" href="https://catalogue.dataspace.6gdali.eu/" title="Browse and search the 6G-DALI Data Space catalogue">Data Space</a></li>
+              <li class="nav-item"><a class="nav-link external-tool-link" href="https://dataops.6gdali.eu/" title="Data Ops — pipelines, datasets and data quality">Data Ops</a></li>
+              <li class="nav-item"><a class="nav-link external-tool-link" href="https://mlops.6gdali.eu/" title="ML Ops — model training and serving">ML Ops</a></li>
+              <li class="nav-item external-tool-divider" aria-hidden="true"></li>
+              <li class="nav-item">
+                <label class="dali-theme-toggle" id="theme-toggle" title="Switch to light theme">
+                  <svg class="dali-theme-toggle-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path id="theme-toggle-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d=""></path></svg>
+                  <span class="dali-theme-toggle-track">
+                    <input type="checkbox" class="dali-theme-toggle-input" id="theme-toggle-input" aria-label="Switch to light theme" />
+                    <span class="dali-theme-toggle-thumb"></span>
+                  </span>
+                </label>
+              </li>
+            </ul>
+          </div>
+        </nav>
+
+        <!-- Sidebar -->
+        <aside class="app-sidebar bg-body-secondary shadow">
+          <div class="sidebar-brand">
+            <a href="./" class="brand-link">
+              <span class="brand-text fw-light"><span class="brand-lockup"><span class="brand-logo" role="img" aria-label="6G-DALI"></span><span class="brand-product">Status</span></span></span>
+            </a>
+          </div>
+          <div class="sidebar-wrapper">
+            <nav class="mt-2">
+              <ul class="nav sidebar-menu flex-column" role="menu">
+                <li class="nav-item">
+                  <a href="./" class="nav-link active">
+                    <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="nav-icon" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    <p>Overview</p>
+                  </a>
+                </li>
+                <li class="nav-header" role="presentation">Records</li>
+                <li class="nav-item">
+                  <a href="https://github.com/6G-DALI/status/issues?q=is%3Aissue" class="nav-link" title="Every outage is a GitHub issue" target="_blank" rel="noopener noreferrer">
+                    <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="nav-icon" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                    <p>Incident log<span class="nav-external" aria-hidden="true">&#8599;</span></p>
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </aside>
+
+        <!-- Main content -->
+        <main class="app-main">
+          <div class="app-content-header">
+            <div class="container-fluid">
+              <div class="row align-items-center">
+                <div class="col-sm-6">
+                  <h1 class="mb-0 h4">Overview</h1>
+                </div>
+                <div class="col-sm-6">
+                  <ol class="breadcrumb float-sm-end mb-0">
+                    <li class="breadcrumb-item active">Overview</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-content" id="main">
+            <div class="container-fluid">
+              <div id="status-root">
+                <div class="row g-3 mb-3" id="metrics"></div>
+                <div class="card mb-3">
+                  <div class="card-header">Services</div>
+                  <div class="card-body p-0">
+                    <div class="table-responsive">
+                      <table class="table align-middle mb-0">
+                        <thead>
+                          <tr>
+                            <th>Service</th>
+                            <th>Status</th>
+                            <th class="text-end">Uptime 30 days</th>
+                            <th class="text-end">Response</th>
+                            <th class="status-history-col">Last 90 days</th>
+                          </tr>
+                        </thead>
+                        <tbody id="services"><tr><td colspan="5" class="text-secondary">Loading…</td></tr></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+                <div class="card mb-3">
+                  <div class="card-header">Recent incidents</div>
+                  <div class="card-body" id="incidents"><span class="text-secondary">Loading…</span></div>
+                </div>
+                <p class="data-timestamp" id="checked"></p>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+          <div class="float-end d-none d-sm-inline">6G-DALI</div>
+          <strong>Status &mdash; availability of the 6G-DALI services.</strong>
+        </footer>
+      </div>
+    </div>
+    <script src="vendor/bootstrap.bundle.min.js"></script>
+    <script src="vendor/adminlte.min.js"></script>
+  </body>
+</html>

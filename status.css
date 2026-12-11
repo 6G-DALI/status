@@ -1,0 +1,29 @@
+/* The status page's own styles: only what the shared theme does not already provide. Everything is built from the
+   tokens of ui-theme/tokens.css, so it follows the light and dark themes. */
+
+.status-name { font-weight: 600; }
+.status-url { display: block; color: var(--text-muted); }
+
+/* The last 90 days, one bar per day. */
+.status-history-col { width: 1%; white-space: nowrap; }
+.status-history { display: flex; gap: 2px; align-items: stretch; height: 24px; }
+.status-day {
+  width: 4px;
+  border-radius: 2px;
+  background: var(--accent-green);
+  opacity: 0.85;
+}
+.status-day.minor { background: var(--accent-amber); opacity: 1; }
+.status-day.major { background: var(--accent-red); opacity: 1; }
+.status-day.none { background: var(--border); opacity: 1; }
+
+.incident-list { list-style: none; margin: 0; padding: 0; }
+.incident-list li {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.incident-list li:last-child { border-bottom: 0; }
+.incident-list .when { margin-left: auto; white-space: nowrap; color: var(--text-secondary); font-variant-numeric: tabular-nums; }

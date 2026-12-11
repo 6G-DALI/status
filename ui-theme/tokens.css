@@ -1,0 +1,218 @@
+/* =========================================================================
+   Design tokens — "Mission Control · Dark Precision"
+   Single source of truth for colour, surface, border, shadow, radius,
+   typography and motion. See general_gui_guidelines.md §4 and §5.
+
+   Nothing in this file selects an element: it only declares variables.
+   Element styling lives in theme.css, motion in animations.css.
+   ========================================================================= */
+
+:root {
+  /* ---- Backgrounds (§4) ---- */
+  --bg-base: #0a0d12;
+  --bg-surface: #111620;
+  --bg-elevated: #1a2035;
+  --bg-overlay: rgba(10, 13, 18, 0.82);
+
+  /* ---- Borders ---- */
+  --border: #1f2d45;
+  --border-bright: #2a4070;
+  --border-subtle: rgba(122, 144, 176, 0.14);
+
+  /* ---- Text ---- */
+  --text-primary: #e8edf5;
+  --text-secondary: #7a90b0;
+  --text-muted: #3d5070;
+  --text-inverse: #071014;
+
+  /* ---- Accents ---- */
+  --accent-cyan: #00d4ff;
+  --accent-cyan-dim: #004d5e;
+  --accent-cyan-bright: #6ee7ff;
+  --accent-green: #00e5a0;
+  --accent-amber: #ffb340;
+  --accent-red: #ff4d6a;
+  --accent-purple: #a78bfa;
+
+  /* ---- Accent/surface RGB triples, for rgba() tints that must re-tint with
+     the theme (badges, alerts, glows) instead of staying pinned to dark
+     values. Keep each in sync with its hex sibling above/below. ---- */
+  --bg-surface-rgb: 17, 22, 32;
+  --text-secondary-rgb: 122, 144, 176;
+  --accent-cyan-rgb: 0, 212, 255;
+  --accent-green-rgb: 0, 229, 160;
+  --accent-amber-rgb: 255, 179, 64;
+  --accent-red-rgb: 255, 77, 106;
+  --accent-purple-rgb: 167, 139, 250;
+
+  /* ---- Gradients ---- */
+  --gradient-hero: linear-gradient(135deg, #0a0d12 0%, #0f1a2e 50%, #0a1520 100%);
+
+  /* ---- Shadows ---- */
+  --shadow-panel: 0 12px 32px rgba(0, 0, 0, 0.22);
+  --shadow-focus: 0 0 0 3px rgba(0, 212, 255, 0.16);
+  --shadow-live: 0 0 18px rgba(0, 212, 255, 0.22);
+
+  /* ---- Radius ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* ---- Motion ---- */
+  --duration-fast: 100ms;
+  --duration-normal: 150ms;
+  --duration-slow: 240ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---- Typography (§5.1) ----
+     Space Mono ships only 400/700, so the 600 weights in the §5.2 scale
+     resolve to 700. DM Sans and JetBrains Mono cover their ranges fully. */
+  --font-display: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ---- Type scale (§5.2) ---- */
+  --size-page-title: 28px;
+  --size-section-title: 19px;
+  --size-card-title: 15px;
+  --size-metric: 32px;
+  --size-body: 14px;
+  --size-label: 12.5px;
+  --size-caption: 11.5px;
+  --size-identifier: 12.5px;
+
+  /* ---- Spacing scale, 4px base (§6.4) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* ---- Shell dimensions (§6.1) ---- */
+  --sidebar-width: 240px;
+  --sidebar-collapsed: 72px;
+  --topbar-height: 64px;
+  --content-max-width: 1280px;
+}
+
+/* -------------------------------------------------------------------------
+   Light variant — "Mission Control · Daylight".
+   Dark is the implicit default (the bare :root above); this overrides only
+   colour, surface and shadow tokens for `[data-theme="light"]`. Radius,
+   motion and typography are shape, not colour, and stay identical in both
+   themes. Accent hues are darkened slightly from their dark-mode values to
+   hold WCAG AA text contrast against white surfaces (§22).
+
+   Specificity note: `:root[data-theme="light"]` is (0,2,0), which beats the
+   bare `:root` block above (0,1,0) regardless of source order, so this is
+   safe to keep appended here rather than interleaved.
+   ------------------------------------------------------------------------- */
+
+:root[data-theme='light'] {
+  /* ---- Backgrounds ---- */
+  --bg-base: #f4f6f9;
+  --bg-surface: #ffffff;
+  --bg-elevated: #eef2f7;
+  --bg-overlay: rgba(244, 246, 249, 0.86);
+
+  /* ---- Borders ---- */
+  --border: #dde3ec;
+  --border-bright: #b9c6db;
+  --border-subtle: rgba(15, 23, 42, 0.08);
+
+  /* ---- Text ---- */
+  --text-primary: #10151f;
+  --text-secondary: #4c5870;
+  --text-muted: #8996ac;
+  --text-inverse: #f4f6f9;
+
+  /* ---- Accents (darkened for contrast on light surfaces) ---- */
+  --accent-cyan: #0089ab;
+  --accent-cyan-dim: #bfe9f2;
+  --accent-cyan-bright: #17a8cc;
+  --accent-green: #0a8f5c;
+  --accent-amber: #a35d00;
+  --accent-red: #d1293f;
+  --accent-purple: #6d4fd1;
+
+  /* ---- Accent/surface RGB triples — kept in sync with the hex values above. ---- */
+  --bg-surface-rgb: 255, 255, 255;
+  --text-secondary-rgb: 76, 88, 112;
+  --accent-cyan-rgb: 0, 137, 171;
+  --accent-green-rgb: 10, 143, 92;
+  --accent-amber-rgb: 163, 93, 0;
+  --accent-red-rgb: 209, 41, 63;
+  --accent-purple-rgb: 109, 79, 209;
+
+  /* ---- Gradients ---- */
+  --gradient-hero: linear-gradient(135deg, #f4f6f9 0%, #e7edf7 50%, #eef4f8 100%);
+
+  /* ---- Shadows ---- */
+  --shadow-panel: 0 12px 32px rgba(15, 23, 42, 0.08);
+  --shadow-focus: 0 0 0 3px rgba(0, 137, 171, 0.18);
+  --shadow-live: 0 0 18px rgba(0, 137, 171, 0.18);
+}
+
+/* -------------------------------------------------------------------------
+   Legacy bridge.
+   The existing component stylesheets are already driven by a --dali-* palette
+   declared in App.css. Remapping those names here re-themes all ~1,100 lines
+   of existing CSS from one place instead of editing every file.
+
+   `:root:root` (specificity 0,2,0) deliberately outranks the plain `:root`
+   in App.css regardless of stylesheet order.
+   ------------------------------------------------------------------------- */
+
+:root:root {
+  --dali-navy: var(--bg-surface);
+  --dali-blue: var(--accent-cyan);
+  --dali-orange: var(--accent-amber);
+  --dali-slate: var(--bg-elevated);
+  --dali-bg: var(--bg-base);
+  --dali-gray: var(--border);
+  --dali-text: var(--text-primary);
+  --dali-muted: var(--text-secondary);
+}
+
+/* -------------------------------------------------------------------------
+   Bootstrap 5.3 / AdminLTE 4 bridge.
+   Both are driven by --bs-* custom properties, so pointing those at the
+   tokens converts the framework surfaces without overriding each component.
+   ------------------------------------------------------------------------- */
+
+:root:root {
+  --bs-body-bg: var(--bg-base);
+  --bs-body-color: var(--text-primary);
+  --bs-body-font-family: var(--font-body);
+  --bs-body-font-size: var(--size-body);
+
+  --bs-emphasis-color: var(--text-primary);
+  --bs-secondary-color: var(--text-secondary);
+  --bs-tertiary-color: var(--text-muted);
+
+  --bs-border-color: var(--border);
+  --bs-border-color-translucent: var(--border-subtle);
+  --bs-border-radius: var(--radius-md);
+  --bs-border-radius-sm: var(--radius-sm);
+  --bs-border-radius-lg: var(--radius-lg);
+
+  --bs-primary: var(--accent-cyan);
+  --bs-primary-rgb: var(--accent-cyan-rgb);
+  --bs-success: var(--accent-green);
+  --bs-success-rgb: var(--accent-green-rgb);
+  --bs-warning: var(--accent-amber);
+  --bs-warning-rgb: var(--accent-amber-rgb);
+  --bs-danger: var(--accent-red);
+  --bs-danger-rgb: var(--accent-red-rgb);
+  --bs-info: var(--accent-purple);
+  --bs-info-rgb: var(--accent-purple-rgb);
+
+  --bs-link-color: var(--accent-cyan);
+  --bs-link-hover-color: var(--accent-cyan-bright);
+  --bs-code-color: var(--accent-purple);
+
+  --bs-secondary-bg: var(--bg-surface);
+  --bs-tertiary-bg: var(--bg-elevated);
+}
