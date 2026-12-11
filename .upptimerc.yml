@@ -1,31 +1,43 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
+# Status page of the 6G-DALI tools: https://status.6gdali.eu
+# Checks run on GitHub Actions every 5 minutes (the shortest interval GitHub schedules). See README.md of the
+# project-dali management repository's notes, and https://upptime.js.org/docs/configuration
+owner: 6G-DALI
+repo: status
+user-agent: 6g-dali-status
 
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
+  - name: DALI Portal
+    url: https://portal.6gdali.eu/
+  - name: DataOps UI
+    url: https://dataops.6gdali.eu/
+  - name: DataOps orchestrator API
+    url: https://dataops.6gdali.eu/api/health
+  - name: Dataspace UI
+    url: https://dataspace.6gdali.eu/
+  - name: Dataspace catalogue
+    url: https://catalogue.dataspace.6gdali.eu/
+  - name: Dataspace search
+    url: https://search.dataspace.6gdali.eu/
+  - name: Dataset MCP server
+    url: https://mcp.dataspace.6gdali.eu/health
+
+  # Not enabled yet. Each needs a path that answers 200 (or a status in expectedStatusCodes) when healthy.
+  # Checked on 2026-12-11: sparql.dataspace.6gdali.eu answered 503 on / , /sparql and /health; the EDC host and
+  # auth.6gdali.eu answered 404 on the paths tried (/api/check/health, /realms/master, /realms/dspace).
+  # - name: SPARQL endpoint
+  #   url: https://sparql.dataspace.6gdali.eu/<path>
+  # - name: EDC connector
+  #   url: https://edc.dataspace.6gdali.eu/<path>
+  # - name: Keycloak
+  #   url: https://auth.6gdali.eu/<path>
 
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
+  cname: status.6gdali.eu
+  name: 6G-DALI status
+  introTitle: "**6G-DALI** service status"
+  introMessage: Availability of the 6G-DALI portal, DataOps and dataspace services. Checks run every 5 minutes.
   navbar:
     - title: Status
       href: /
     - title: GitHub
       href: https://github.com/$OWNER/$REPO
-
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
