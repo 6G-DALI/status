@@ -29,8 +29,6 @@ sites:
     url: https://edc.dataspace.6gdali.eu/api/health
   - name: Keycloak (sign-in)
     url: https://auth.6gdali.eu/auth/realms/6gdali
-  - name: Status test (ignore)
-    url: https://portal.6gdali.eu/
 
   # The SPARQL endpoint is not monitored: sparql.dataspace.6gdali.eu has no backend on purpose. Virtuoso is not
   # published, because with access control v2 an open endpoint would expose private records.
