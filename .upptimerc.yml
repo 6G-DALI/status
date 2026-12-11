@@ -1,6 +1,6 @@
 # Status page of the 6G-DALI tools: https://status.6gdali.eu
-# Checks run on GitHub Actions every 5 minutes (the shortest interval GitHub schedules). See README.md of the
-# project-dali management repository's notes, and https://upptime.js.org/docs/configuration
+# Checks run on GitHub Actions every 5 minutes, the shortest interval GitHub schedules.
+# Options: https://upptime.js.org/docs/configuration
 owner: 6G-DALI
 repo: status
 user-agent: 6g-dali-status
