@@ -30,7 +30,9 @@ sites:
   # published, because with access control v2 an open endpoint would expose private records.
 
 status-website:
-  cname: status.6gdali.eu
+  # No custom domain yet. To use status.6gdali.eu: add `cname: status.6gdali.eu`, remove `baseUrl`, and point a
+  # CNAME record at 6g-dali.github.io.
+  baseUrl: /status
   name: 6G-DALI status
   introTitle: "**6G-DALI** service status"
   introMessage: Availability of the 6G-DALI portal, DataOps and dataspace services. Checks run every 5 minutes.
